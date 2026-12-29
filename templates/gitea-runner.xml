@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Gitea-Runner-DinD</Name>
+  <Repository>gitea/runner:latest-dind</Repository>
+  <Registry>https://hub.docker.com/r/gitea/runner</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>true</Privileged>
+  <Support>https://github.com/ananyosen/unraid-templates/issues</Support>
+  <Project>https://gitea.com/gitea/runner</Project>
+  <ReadMe>https://github.com/ananyosen/unraid-templates/blob/main/README.md</ReadMe>
+  <Overview>Official Gitea Actions runner (gitea/runner, the successor to act_runner). Runs CI/CD jobs for your Gitea instance.
+
+This template uses the Docker-in-Docker image: jobs run in the runner's own Docker daemon and are not given the Unraid Docker socket. The container must run in privileged mode for this to work.
+
+Requires Gitea 1.26.2 or newer with Actions enabled.</Overview>
+  <Category>Tools:Utilities Productivity:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/ananyosen/unraid-templates/main/templates/gitea-runner.xml</TemplateURL>
+  <Icon>https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <Requires>A Gitea 1.26.2+ instance with Actions enabled, and a runner registration token from Site Administration - Actions - Runners (/admin/actions/runners).</Requires>
+  <Config Name="Gitea URL" Target="GITEA_INSTANCE_URL" Default="" Mode="" Description="Address of your Gitea instance, matching its ROOT_URL, e.g. http://192.168.1.10:3000. Do not use localhost or 127.0.0.1." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Registration Token" Target="GITEA_RUNNER_REGISTRATION_TOKEN" Default="" Mode="" Description="Runner token from /admin/actions/runners on your Gitea instance. Only used for the first registration." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Runner Name" Target="GITEA_RUNNER_NAME" Default="unraid" Mode="" Description="Name shown in Gitea. Only used for the first registration." Type="Variable" Display="always" Required="false" Mask="false">unraid</Config>
+  <Config Name="Runner Labels" Target="GITEA_RUNNER_LABELS" Default="ubuntu-latest:docker://docker.gitea.com/runner-images:ubuntu-latest" Mode="" Description="Comma-separated labels that decide which jobs run here and in which image. Overrides runner.labels in the config file." Type="Variable" Display="always" Required="false" Mask="false">ubuntu-latest:docker://docker.gitea.com/runner-images:ubuntu-latest</Config>
+  <Config Name="Runner Data" Target="/data" Default="/mnt/user/appdata/gitea-runner-dind" Mode="rw" Description="Runner registration and optional config file." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/gitea-runner-dind</Config>
+  <Config Name="Docker Storage" Target="/var/lib/docker" Default="" Mode="rw" Description="Images and build data for jobs; can grow to many GB. Use a folder directly on an existing pool, e.g. /mnt/cache/gitea-runner-docker (replace cache with your pool name). Avoid /mnt/user. Never use Unraid's own Docker directory, and never share this folder between runners." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Config File" Target="CONFIG_FILE" Default="" Mode="" Description="Optional. Path inside the container to a runner config, e.g. /data/config.yaml. Create the file before setting this." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
